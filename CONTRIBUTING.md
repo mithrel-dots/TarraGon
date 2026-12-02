@@ -21,7 +21,7 @@ Build & install
 Service management
 - `just install-service`: Symlink systemd unit to ~/.config/systemd/user/tarragon.service.
 - `just reload-service`: Reload the user systemd daemon and restart the service.
-- `just enable-service`: Enable the service to start on login.
+- `just enable-service`: Start the service automatically with the graphical session. Run this once after upgrading from an installation enabled under `default.target`.
 - `just service-status`: Show current service status.
 - `just service-logs`: Tail live journal logs.
 - `just stop-service`: Stop the running service.

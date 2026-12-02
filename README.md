@@ -53,6 +53,10 @@ To rebuild the diagram, install [D2](https://d2lang.com/tour/install/), edit the
 - Optional icon display (depending on UI backend).
 - Launched applications are detached from the plugin process and remain running across Tarragon daemon restarts.
 
+For automatic startup, run `just install-binary` and `just enable-service`. The user service starts with `graphical-session.target` and stops on graphical logout. With Hyprland managed by UWSM, this lets plugins inherit the current display and Hyprland instance on every login. If you already enabled the old service, rerun `just enable-service` once to move its startup link.
+
+If your compositor does not activate `graphical-session.target`, start Tarragon from the compositor’s startup hook instead, after importing the session environment into systemd. For standalone Hyprland, run `systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start tarragon.service` at session startup and stop the service on session exit.
+
 ### Hyprland Windows
 - The bundled [`hyprland_windows`](plugins/hyprland_windows/README.md) plugin lists open windows with `@windows`, searchable by title, app, and workspace.
 - Focus a window, bring it to the currently focused workspace, close it, or toggle floating mode.

@@ -67,12 +67,11 @@ service-logs:
 stop-service:
     systemctl --user stop tarragon.service
 
-# Enable service to start on login
-[doc("Enable tarragon.service to start automatically on login")]
+# Re-enable so older installations move from default.target to the graphical session.
+[doc("Enable tarragon.service to start with the graphical session")]
 enable-service: install-service
-    systemctl --user enable tarragon.service
-    systemctl --user daemon-reload
-    @echo "Service enabled; will start on login."
+    systemctl --user reenable "{{ service_file }}"
+    @echo "Service enabled; will start with the graphical session."
 
 # ─── Run (full deploy cycle) ─────────────────────────────────────
 
